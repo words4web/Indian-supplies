@@ -2,12 +2,14 @@ export interface CategoryRow {
   _id: string;
   name: string;
   slug: string;
+  image?: string;
 }
 
 export interface CategoryItem {
   id: string;
   name: string;
   slug?: string;
+  image?: string;
 }
 
 export interface CategoriesSectionProps {

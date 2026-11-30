@@ -27,6 +27,7 @@ export default function Page() {
     id: cat?._id,
     name: cat?.name,
     slug: cat?.slug,
+    image: cat?.image,
   }));
 
   const featured = fetchedProducts?.map((prod: any) => ({

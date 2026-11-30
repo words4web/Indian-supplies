@@ -24,6 +24,7 @@ export default function CataloguePage() {
     id: cat?._id,
     name: cat?.name,
     slug: cat?.slug,
+    image: cat?.image,
   }));
 
   const {

@@ -1,3 +1,6 @@
+"use client";
+
+import Image from "next/image";
 import { ProductImage } from "@/components/common/ProductImage";
 import type { Product } from "@/types/product/product.types";
 import {
@@ -76,16 +79,30 @@ export function CategoryVisual({
   category,
   index = 0,
 }: {
-  category: { id: string; name: string };
+  category: { id: string; name: string; image?: string };
   index?: number;
 }) {
   const tone = (toneIndex(category?.id || "") + index) % tones?.length;
   const Icon = icons[tone] || Package;
+
   return (
     <div
-      className={`flex size-10 sm:size-14 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-br ${tones[tone]} transition-transform group-hover:scale-105`}
+      className={`relative flex size-10 sm:size-14 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-br ${tones[tone]} overflow-hidden border border-border/80 transition-transform group-hover:scale-105 shadow-xs`}
       aria-hidden="true">
       <Icon className="size-5 sm:size-6" strokeWidth={1.5} />
+
+      {category?.image && (
+        <Image
+          src={category.image}
+          alt={category.name || "Category image"}
+          fill
+          sizes="(max-width: 640px) 40px, 56px"
+          className="object-cover transition-opacity duration-300"
+          onError={(e) => {
+            e.currentTarget.style.display = "none";
+          }}
+        />
+      )}
     </div>
   );
 }
