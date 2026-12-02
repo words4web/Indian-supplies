@@ -62,8 +62,9 @@ export function useAuth() {
       if (token) {
         dispatch(setAccessToken(token));
       }
+      queryClient.invalidateQueries();
     },
-    [dispatch],
+    [dispatch, queryClient],
   );
 
   const signOut = useCallback(async () => {
@@ -80,6 +81,7 @@ export function useAuth() {
       queryClient.setQueryData(cartKeys.detail(), null);
       queryClient.removeQueries({ queryKey: cartKeys.all });
       queryClient.clear();
+      queryClient.invalidateQueries();
       if (typeof window !== "undefined") {
         localStorage.clear();
         sessionStorage.clear();

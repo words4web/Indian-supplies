@@ -1,7 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft, Lock } from "lucide-react";
 import { useState } from "react";
 import { ProductImage } from "@/components/common/ProductImage";
 import type { Product } from "@/types/product/product.types";
@@ -9,6 +10,8 @@ import { formatPounds } from "@/lib/format";
 import { ProductVisual } from "@/components/product-visual";
 import { ProductGrid } from "@/components/product-card";
 import { CartQuantityControl } from "@/components/common/CartQuantityControl";
+import { Button } from "@/components/ui/button";
+import { ROUTES } from "@/constants/routes";
 
 export function ProductDetail({ product }: { product: Product }) {
   const router = useRouter();
@@ -114,7 +117,7 @@ export function ProductDetail({ product }: { product: Product }) {
                 <h3 className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1.5 sm:mb-2">
                   Description
                 </h3>
-                <div className="text-xs sm:text-sm leading-relaxed text-muted-foreground whitespace-pre-line font-normal max-h-48 sm:max-h-none overflow-y-auto scrollbar-thin">
+                <div className="text-xs sm:text-sm leading-relaxed text-zinc-700 dark:text-zinc-200 whitespace-pre-line font-normal max-h-48 sm:max-h-none overflow-y-auto scrollbar-thin">
                   {product?.description || (
                     <span className="italic text-muted-foreground/70">
                       No detailed description available for this product.
@@ -126,22 +129,29 @@ export function ProductDetail({ product }: { product: Product }) {
 
             <div className="rounded-xl sm:rounded-2xl border border-border/80 bg-card p-4 sm:p-6 shadow-sm space-y-4 sm:space-y-6">
               <div className="flex items-center justify-between gap-3">
-                <div>
-                  <div className="flex items-baseline gap-1.5 sm:gap-2 flex-wrap">
-                    <p className="text-xl sm:text-3xl font-extrabold text-foreground tracking-tight">
-                      {formatPounds(
-                        product?.isVatApplicable && product?.price
-                          ? product?.price * 1.2
-                          : product?.price,
+                {product?.price != null ? (
+                  <div>
+                    <div className="flex items-baseline gap-1.5 sm:gap-2 flex-wrap">
+                      <p className="text-xl sm:text-3xl font-extrabold text-foreground tracking-tight">
+                        {formatPounds(
+                          product?.isVatApplicable
+                            ? product.price * 1.2
+                            : product.price,
+                        )}
+                      </p>
+                      {product?.isVatApplicable && (
+                        <span className="text-[10px] sm:text-xs font-semibold text-muted-foreground">
+                          (Includes VAT)
+                        </span>
                       )}
-                    </p>
-                    {product?.isVatApplicable && (
-                      <span className="text-[10px] sm:text-xs font-semibold text-muted-foreground">
-                        (Includes VAT)
-                      </span>
-                    )}
+                    </div>
                   </div>
-                </div>
+                ) : (
+                  <div className="flex items-center gap-2 text-foreground font-bold text-base sm:text-lg">
+                    <Lock className="size-4 sm:size-5 text-primary shrink-0" />
+                    <span>Wholesale Pricing</span>
+                  </div>
+                )}
                 <div className="rounded-lg sm:rounded-xl bg-secondary px-2.5 py-1.5 sm:px-3.5 sm:py-2 text-[11px] sm:text-xs font-bold text-secondary-foreground shadow-sm shrink-0 flex items-center gap-1.5">
                   <span>{product?.pack ?? "Wholesale pack"}</span>
                   {product?.unit && (
@@ -152,13 +162,23 @@ export function ProductDetail({ product }: { product: Product }) {
                 </div>
               </div>
 
-              <div className="flex flex-row items-center gap-2.5 sm:gap-3">
-                <CartQuantityControl
-                  product={product}
-                  size="md"
-                  showAddButtonWhenZero
-                />
-              </div>
+              {product?.price != null ? (
+                <div className="flex flex-row items-center gap-2.5 sm:gap-3">
+                  <CartQuantityControl
+                    product={product}
+                    size="md"
+                    showAddButtonWhenZero
+                  />
+                </div>
+              ) : (
+                <div className="space-y-3 pt-1 border-t border-border/40">
+                  <Button asChild size="lg" className="w-full font-bold">
+                    <Link href={ROUTES.LOGIN}>
+                      Log In to View Price & Order
+                    </Link>
+                  </Button>
+                </div>
+              )}
             </div>
           </div>
         </div>

@@ -4,7 +4,7 @@ export interface RelatedProductItem {
   slug?: string;
   description?: string;
   pack?: string;
-  price?: number;
+  price?: number | null;
 }
 
 export interface ProductRow {

@@ -1,10 +1,12 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { Lock } from "lucide-react";
 import type { Product } from "@/types/product/product.types";
 import { formatPounds } from "@/lib/format";
 import { ProductVisual } from "@/components/product-visual";
 import { CartQuantityControl } from "@/components/common/CartQuantityControl";
+import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/constants/routes";
 
 export function ProductCard({ product }: { product: Product }) {
@@ -51,7 +53,7 @@ export function ProductCard({ product }: { product: Product }) {
                     : "Wholesale pack"}
                 </p>
               </div>
-              <div className="flex-1 overflow-y-auto scrollbar-none pr-0.5 text-xs sm:text-sm text-muted-foreground leading-relaxed border-t border-border/60 pt-2 cursor-pointer font-normal">
+              <div className="flex-1 overflow-y-auto scrollbar-none pr-0.5 text-xs sm:text-sm text-zinc-700 dark:text-zinc-200 leading-relaxed border-t border-border/60 pt-2 cursor-pointer font-normal">
                 {product?.description ? (
                   product.description
                 ) : (
@@ -66,12 +68,30 @@ export function ProductCard({ product }: { product: Product }) {
       </div>
 
       <div className="p-2.5 sm:p-4 pt-1.5 sm:pt-2 bg-card z-10 border-t border-border/30">
-        <div className="flex items-center justify-between gap-2 sm:gap-3">
-          <p className="font-serif text-sm sm:text-lg font-extrabold text-foreground">
-            {formatPounds(product?.price)}
-          </p>
-          <CartQuantityControl product={product} size="sm" showAddButtonWhenZero />
-        </div>
+        {product?.price != null ? (
+          <div className="flex items-center justify-between gap-2 sm:gap-3">
+            <p className="font-serif text-sm sm:text-lg font-extrabold text-foreground">
+              {formatPounds(product.price)}
+            </p>
+            <CartQuantityControl
+              product={product}
+              size="sm"
+              showAddButtonWhenZero
+            />
+          </div>
+        ) : (
+          <Button
+            variant="outline"
+            size="sm"
+            className="w-full h-8 text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1.5 border-border/80 hover:bg-primary/5 hover:text-primary hover:border-primary/40 transition-colors cursor-pointer"
+            onClick={(e) => {
+              e.stopPropagation();
+              router.push(ROUTES.LOGIN);
+            }}>
+            <Lock className="size-3 shrink-0" />
+            <span>Login to view price</span>
+          </Button>
+        )}
       </div>
     </article>
   );
