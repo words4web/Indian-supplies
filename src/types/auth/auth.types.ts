@@ -20,6 +20,8 @@ export interface AuthUser {
   addresses?: any[];
   allowCredit?: boolean;
   creditLimit?: number;
+  allowCod?: boolean;
+  codLimit?: number;
   minOrderAmount?: number;
   companyRegistrationNumber?: string;
   vatNumber?: string;

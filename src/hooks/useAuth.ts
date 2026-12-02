@@ -35,6 +35,8 @@ export const useProfile = (options?: { enabled?: boolean }) => {
         addresses: user?.addresses || [],
         allowCredit: Boolean(user?.allowCredit),
         creditLimit: Number(user?.creditLimit || 0),
+        allowCod: Boolean(user?.allowCod),
+        codLimit: Number(user?.codLimit || 0),
         minOrderAmount: Number(user?.minOrderAmount ?? 150),
         companyRegistrationNumber: user?.companyRegistrationNumber,
         vatNumber: user?.vatNumber,

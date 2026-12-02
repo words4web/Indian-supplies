@@ -16,6 +16,7 @@ import { PaymentSelection } from "@/components/dashboard/payment-selection";
 import { OrderSuccess } from "@/components/dashboard/order-success";
 import Link from "next/link";
 import { CheckoutSkeleton } from "@/components/skeleton/checkout-skeleton";
+import type { PaymentMethod } from "@/types/order.types";
 
 export default function CheckoutPage() {
   const { items, subtotal, vat = 0, ready: cartReady } = useCart();
@@ -23,12 +24,12 @@ export default function CheckoutPage() {
 
   const allowCredit = Boolean(user?.allowCredit);
   const creditLimit = Number(user?.creditLimit || 0);
+  const allowCod = Boolean(user?.allowCod);
+  const codLimit = Number(user?.codLimit || 0);
   const minOrderAmount = Number(user?.minOrderAmount ?? 150);
 
   const [selectedAddressId, setSelectedAddressId] = useState<string>("");
-  const [paymentMethod, setPaymentMethod] = useState<
-    "STRIPE" | "CREDIT" | null
-  >(null);
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod | null>(null);
   const [notes, setNotes] = useState("");
   const [error, setError] = useState("");
   const [confirmation, setConfirmation] = useState<any | null>(null);
@@ -154,6 +155,8 @@ export default function CheckoutPage() {
                   onSelectPaymentMethod={setPaymentMethod}
                   allowCredit={allowCredit}
                   creditLimit={creditLimit}
+                  allowCod={allowCod}
+                  codLimit={codLimit}
                 />
               </div>
               <div className="min-w-0 w-full">

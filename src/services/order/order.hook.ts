@@ -13,6 +13,8 @@ export const useCreateOrder = (options?: {
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ["cart"] });
       queryClient.invalidateQueries({ queryKey: ["orders"] });
+      queryClient.invalidateQueries({ queryKey: ["profile"] });
+      queryClient.invalidateQueries({ queryKey: ["products"] });
       options?.onSuccess?.(data);
     },
     onError: (error: any) => {

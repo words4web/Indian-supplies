@@ -1,10 +1,11 @@
 import { axiosInstance } from "@/lib/axiosInstance";
 import { API_ROUTES } from "@/constants/api";
+import type { PaymentMethod } from "@/types/order.types";
 
 export const orderService = {
   create: async (payload: {
     addressId: string;
-    paymentMethod?: "STRIPE" | "CREDIT";
+    paymentMethod: PaymentMethod;
     notes?: string;
   }) => {
     const response = await axiosInstance.post(API_ROUTES.ORDERS, payload);

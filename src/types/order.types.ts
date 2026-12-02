@@ -2,6 +2,7 @@ import { CartItem } from "./cart.types";
 import { Address } from "./address.types";
 
 export type OrderStatus = "IN_PROCESS" | "DELIVERED";
+export type PaymentMethod = "STRIPE" | "CREDIT" | "COD";
 
 export interface OrderItemProduct {
   _id: string;
@@ -100,11 +101,11 @@ export interface OrderSuccessProps {
   };
 }
 
-export type PaymentMethod = "STRIPE" | "CREDIT";
-
 export interface PaymentSelectionProps {
   paymentMethod: PaymentMethod | null;
   onSelectPaymentMethod: (method: PaymentMethod) => void;
   allowCredit: boolean;
   creditLimit: number;
+  allowCod: boolean;
+  codLimit: number;
 }
