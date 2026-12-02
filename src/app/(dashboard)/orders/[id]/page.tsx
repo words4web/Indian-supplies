@@ -144,13 +144,30 @@ export default function OrderDetailPage() {
                   </div>
                 </div>
 
-                <div className="sm:text-right border-t sm:border-t-0 border-border/60 pt-3 sm:pt-0">
-                  <p className="text-xs font-semibold text-muted-foreground">
-                    Total Amount
-                  </p>
-                  <p className="font-serif text-2xl sm:text-3xl font-extrabold text-primary">
-                    {formatPounds(order?.total || 0)}
-                  </p>
+                <div className="sm:text-right border-t sm:border-t-0 border-border/60 pt-3 sm:pt-0 flex sm:flex-col items-center sm:items-end justify-between gap-2">
+                  <div>
+                    <p className="text-xs font-semibold text-muted-foreground">
+                      Total Amount
+                    </p>
+                    <p className="font-serif text-2xl sm:text-3xl font-extrabold text-primary">
+                      {formatPounds(order?.total || 0)}
+                    </p>
+                  </div>
+                  {order?.invoiceUrl && (
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      asChild
+                      className="gap-1.5">
+                      <a
+                        href={order.invoiceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        <FileText className="size-3.5" />
+                        View Invoice
+                      </a>
+                    </Button>
+                  )}
                 </div>
               </div>
             </div>

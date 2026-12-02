@@ -38,6 +38,8 @@ export interface Order {
   total: number;
   delivery: DeliveryDetails;
   status: OrderStatus;
+  invoiceUrl?: string;
+  deliveryNoteUrl?: string;
   createdAt: string;
   updatedAt: string;
 }
