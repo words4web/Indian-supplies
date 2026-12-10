@@ -26,7 +26,7 @@ export function CategoriesSection({
           View all <ChevronRight className="size-3.5 sm:size-4" />
         </Link>
       </div>
-      <div className="mt-5 sm:mt-7 grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-4">
+      <div className="mt-5 sm:mt-7 grid grid-cols-1 min-[420px]:grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-4">
         {isLoading
           ? Array.from({ length: 8 }).map((_, i) => (
               <div
@@ -43,10 +43,11 @@ export function CategoriesSection({
                 className="group flex items-center gap-2.5 sm:gap-3 rounded-xl sm:rounded-2xl border border-border bg-card p-2.5 sm:p-4 transition-all hover:border-primary/40 hover:bg-secondary/40 hover:shadow-xs active:scale-[0.98]">
                 <CategoryVisual category={category} index={index} />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-xs sm:text-sm font-bold text-foreground group-hover:text-primary transition-colors">
+                  <span className="block break-words leading-snug text-xs sm:text-sm font-bold text-foreground group-hover:text-primary transition-colors">
                     {category?.name}
                   </span>
                 </span>
+                <ChevronRight className="size-4 shrink-0 text-muted-foreground/40 group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
               </Link>
             ))}
       </div>
