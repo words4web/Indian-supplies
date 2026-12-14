@@ -17,7 +17,7 @@ export default function CataloguePage() {
     isError: isCategoriesError,
     error: categoriesError,
     refetch: refetchCategories,
-  } = useCategories({ limit: 100 });
+  } = useCategories({ limit: 200 });
   const fetchedCategories = categoriesData?.data?.categories || [];
 
   const categories: CategoryItem[] = fetchedCategories.map((cat: any) => ({

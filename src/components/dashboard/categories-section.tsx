@@ -1,7 +1,14 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { CategoryVisual } from "@/components/product-visual";
 import { ROUTES } from "@/constants/routes";
+import {
+  STORAGE_KEYS,
+  DEFAULT_CATEGORY_SKELETON_COUNT,
+} from "@/constants/storage";
 
 import { CategoriesSectionProps } from "@/types/category/category.types";
 
@@ -9,6 +16,34 @@ export function CategoriesSection({
   categories,
   isLoading = false,
 }: CategoriesSectionProps & { isLoading?: boolean }) {
+  const [skeletonCount, setSkeletonCount] = useState<number>(() => {
+    if (typeof window === "undefined") return DEFAULT_CATEGORY_SKELETON_COUNT;
+    try {
+      const saved = parseInt(
+        localStorage.getItem(STORAGE_KEYS.CATEGORY_COUNT) || "",
+        10,
+      );
+      return !Number.isNaN(saved) && saved > 0
+        ? saved
+        : DEFAULT_CATEGORY_SKELETON_COUNT;
+    } catch {
+      return DEFAULT_CATEGORY_SKELETON_COUNT;
+    }
+  });
+
+  useEffect(() => {
+    if (!isLoading && Array.isArray(categories) && categories.length > 0) {
+      setSkeletonCount(categories.length);
+      try {
+        localStorage.setItem(
+          STORAGE_KEYS.CATEGORY_COUNT,
+          String(categories.length),
+        );
+      } catch {
+        // ignore storage errors
+      }
+    }
+  }, [isLoading, categories]);
   return (
     <section className="mx-auto max-w-7xl px-3.5 sm:px-5 py-8 sm:py-14 lg:px-8">
       <div className="flex items-end justify-between gap-4">
@@ -28,11 +63,11 @@ export function CategoriesSection({
       </div>
       <div className="mt-5 sm:mt-7 grid grid-cols-1 min-[420px]:grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-4">
         {isLoading
-          ? Array.from({ length: 8 }).map((_, i) => (
+          ? Array.from({ length: skeletonCount }).map((_, i) => (
               <div
                 key={i}
                 className="flex items-center gap-2.5 sm:gap-3 rounded-xl sm:rounded-2xl border border-border/80 bg-card p-2.5 sm:p-4 shadow-xs">
-                <div className="size-10 sm:size-14 rounded-xl bg-secondary animate-shimmer shrink-0" />
+                <div className="size-16 sm:size-20 rounded-xl sm:rounded-2xl bg-secondary animate-shimmer shrink-0" />
                 <div className="h-3.5 sm:h-4 w-16 sm:w-24 rounded bg-secondary animate-shimmer" />
               </div>
             ))

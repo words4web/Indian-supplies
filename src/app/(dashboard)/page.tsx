@@ -15,7 +15,7 @@ export default function Page() {
   const { user } = useAuth();
 
   const { data: categoriesData, isLoading: isLoadingCategories } =
-    useCategories();
+    useCategories({ limit: 200 });
   const fetchedCategories = categoriesData?.data?.categories || [];
 
   const { data: productsData, isLoading: isLoadingProducts } = useProducts({

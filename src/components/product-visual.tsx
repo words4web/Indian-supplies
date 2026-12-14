@@ -87,21 +87,30 @@ export function CategoryVisual({
 
   return (
     <div
-      className={`relative flex size-10 sm:size-14 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-br ${tones[tone]} overflow-hidden border border-border/80 transition-transform group-hover:scale-105 shadow-xs`}
+      className={`relative flex size-16 sm:size-20 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl ${
+        category?.image ? "bg-white p-1" : `bg-gradient-to-br ${tones[tone]}`
+      } overflow-hidden border border-border/80 transition-transform group-hover:scale-105 shadow-xs`}
       aria-hidden="true">
-      <Icon className="size-5 sm:size-6" strokeWidth={1.5} />
+      <Icon
+        className={`size-5 sm:size-6 ${category?.image ? "hidden" : ""}`}
+        strokeWidth={1.5}
+      />
 
       {category?.image && (
-        <Image
-          src={category.image}
-          alt={category.name || "Category image"}
-          fill
-          sizes="(max-width: 640px) 40px, 56px"
-          className="object-cover transition-opacity duration-300"
-          onError={(e) => {
-            e.currentTarget.style.display = "none";
-          }}
-        />
+        <div className="relative size-full">
+          <Image
+            src={category.image}
+            alt={category.name || "Category image"}
+            fill
+            sizes="(max-width: 640px) 64px, 80px"
+            className="object-contain brightness-75 contrast-125 saturate-125 transition-opacity duration-300"
+            onError={(e) => {
+              const wrapper = e.currentTarget.parentElement;
+              if (wrapper) wrapper.style.display = "none";
+              wrapper?.previousElementSibling?.classList.remove("hidden");
+            }}
+          />
+        </div>
       )}
     </div>
   );
